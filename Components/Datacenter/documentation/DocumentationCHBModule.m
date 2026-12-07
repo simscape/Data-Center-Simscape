@@ -61,7 +61,7 @@
 % source connected to the DC ports instead.
 
 %% References
-% Modulation and average-value modelling of cascaded H-bridge converters is
+% Modulation and average-value modeling of cascaded H-bridge converters is
 % covered in standard multilevel-converter references. The component
 % implements the classical fundamental-frequency average model, in which the
 % switching function is replaced by its local average value _m_.

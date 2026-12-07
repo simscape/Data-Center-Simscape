@@ -1,14 +1,14 @@
 %[text] # Design Temperature Controller for Data Center
 %[text:tableOfContents]{"heading":"Table of Contents"}
-%[text] ## Setup Model
-%[text] This example models a 6 MW liquid-cooled data center represented by the **PDU + CDU Assembly (TL)** composite block. A chiller, cooling tower, and pumps complete the data center system from a thermal analysis perspective. For more information about parameterizing these blocks, see the [Create Liquid Cooled Data Center](file:../CreatePlantModels/CreateLiquidCooledDataCenterExample.m) example.
+%[text] ## Set Up Model
+%[text] This example models a 6 MW liquid-cooled data center represented by the **PDU + CDU Assembly (TL)** composite block. A chiller, cooling tower, and pumps complete the data center system from a thermal analysis perspective. For more information about parameterizing these blocks, see the [Create Liquid Cooled Data Center Model](file:../CreatePlantModels/CreateLiquidCooledDataCenterExample.m).
 %[text] %[text:anchor:TMP_5ae1] Open the model.
 modelParam.Model.Name = "DesignTemperatureControlForDataCenter";
 open_system(modelParam.Model.Name);
-%[text] Set the ambient temperature and relative humidity for this analysis.
+%[text] Set the ambient wet-bulb temperature and relative humidity for this analysis.
 modelParam.WetBulbT = simscape.Value(281,"K");
 modelParam.relHumidity = 0.6;
-%[text] Specify the temperature around the data center. This temperature is typically the room temperature at which the data center assets are housed. The room is maintained at a temperature suitable for human comfort.
+%[text] Specify the temperature around the data center. This temperature is typically the temperature of the room that houses the data center assets. The HVAC system keeps the room at a temperature suitable for human comfort.
 modelParam.RoomT = simscape.Value(291,"K");
 %[text] Specify the desired chiller outlet temperature to the cooling distribution unit (CDU) per ASHRAE guidelines.
 modelParam.WaterSupplyTempCDU = simscape.Value(7,"degC");
@@ -30,7 +30,7 @@ modelParam.StepControlTempr = 2; % Discrete temperature step control (degC)
 %%
 %[text] ## Run Simulation
 %[text] ### Specify Design Options
-%[text] This workflow evaluates the control parameters best suited for a favorable PUE. The parameter ranges considered in the design are:
+%[text] This workflow identifies the control parameter values that yield the lowest power usage effectiveness (PUE) number. The parameter values considered in the design are:
 %[text] - `Cold water temperature to CDU (degC)`: 7, 9 degC. \
 designParam.ChillerOutletT = [7, 9];
 %[text] - `Discrete temperature step control (degC)`: 2, 4 degC. \
@@ -41,7 +41,7 @@ designParam.NoPumpWindowT = [10, 20, 30];
 designParam.desOptions = findFullFactorial({designParam.ChillerOutletT,...
                                             designParam.StepControlT,...
                                             designParam.NoPumpWindowT});
-%[text] ### Run simulation
+%[text] ### Run Design Iterations
 %[text] Run all design iterations and save the results in `designParam.desResults`.
 designParam.desResults = zeros(size(designParam.desOptions,1),9);
 for i = 1:size(designParam.desOptions,1)
@@ -65,7 +65,7 @@ end
 close_system(modelParam.Model.Name,0);
 %%
 %[text] ## Analyze Results
-%[text] Get result table for the full factorial set of simulation runs.
+%[text] Get the results table for the full-factorial set of simulation runs.
 designParam.desResultTbl = ...
     array2table([designParam.desOptions,designParam.desResults],...
             VariableNames=["Chiller Outlet (degC)",...
@@ -82,9 +82,9 @@ designParam.desResultTbl = ...
                            "PUE"]);
 disp("*** All simulation case results table") %[output:752c43eb]
 disp(designParam.desResultTbl); %[output:65a4e8b1]
-%[text] Find the best scenario where the server temperature is maintain below a certain temperature and the PUE value is low.
+%[text] Find the best scenario in which the server temperature stays below the maximum allowed server temperature and the PUE value is lowest.
 designParam.desiredServerTmax = simscape.Value(325,"K");
-%[text] Estimate best case.
+%[text] Identify the best case.
 listOfOpts  = designParam.desResultTbl.("Server Temperature (K)")<value(designParam.desiredServerTmax,"K");
 listOfRuns = designParam.desResultTbl(listOfOpts,:);
 [~,id] = min(listOfRuns.PUE) %[output:750f486e]

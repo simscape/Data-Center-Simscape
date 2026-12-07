@@ -1,18 +1,18 @@
 %[text] # Estimate Power Usage Effectiveness for Different Design Parameters
 %[text:tableOfContents]{"heading":"Table of Contents"}
-%[text] This example uses the data center developed in the [Size Data Center Cooling System](file:./SizeDataCenterCoolingSystemExample.m) example. It shows how to evaluate the best operating point for HVAC operations, ensuring that the temperature inside the data center room stays within a specified comfort limit while maintaining a reasonable power usage effectiveness (PUE) for the system.
-%[text] ## Setup System Model
-%[text] Open the example. 
+%[text] This example uses the data center developed in the [Size Data Center Cooling System](file:./SizeDataCenterCoolingSystemExample.m) example. The example shows how to find the best operating point for HVAC operations. At this operating point, the temperature inside the data center room stays within a specified comfort limit and the system maintains a reasonable power usage effectiveness (PUE).
+%[text] ## Set Up System Model
+%[text] Open the model. 
 modelData.SLXModelName = "SizeDataCenterCoolingSystem";
 open_system(modelData.SLXModelName);
-%[text] Specify geographical location.
+%[text] Specify the geographical location.
 modelData.LocationName = "London";
 modelData.Location     = getGeoLocationForMajorCities(CityName=modelData.LocationName);
-%[text] Specify the start date and time for the chosen location when HVAC requirements for room heating or cooling are expected to be high. Specify a time range of one or more weeks for the analysis.
+%[text] Specify a start date and time at which you expect high HVAC requirements for room heating or cooling at the chosen location. Specify a time range of one or more weeks for the analysis.
 modelData = setSimulationDateTime(ModelInfo=modelData,... %[output:group:7d4e236c] %[output:3dc7558a]
                                   StartTime=datetime(2025,6,15,1,0,0),... %[output:3dc7558a]
                                   NumOfWeeks=1); %[output:group:7d4e236c] %[output:3dc7558a]
-%[text] Specify the daily average day-time and night-time temperatures.
+%[text] Specify the daily average daytime and nighttime temperatures.
 avgAmbientT  = 298;
 nDays = ceil(length(modelData.DateTimeVec)/24);
 dailyTprofile.AvgDayT = simscape.Value(ones(1,nDays)*avgAmbientT,"K");
@@ -21,7 +21,7 @@ dailyTprofile.AvgNightT = simscape.Value(ones(1,nDays)*(avgAmbientT-10),"K");
 dailyTprofile.AvgNightTvar = 2; % 2K, this must be scalar and not sismcape.Value()
 clear avgAmbientT nDays
 %[text] ## Specify Design Options
-%[text] For the chosen control parameters, or design options, create a table that specifies the different design case combinations. This workflow considers a full factorial of all cases for the specified design parameters.
+%[text] For the chosen control parameters, or design options, create a table that specifies the different design case combinations. This workflow considers all combinations (a full factorial) of the specified design parameters.
 listOfDesignOpt = setDesignParameterVariation(RoomSetPointTemperature_K=[288 292 294],... %[output:group:6a2d7b4a] %[output:08081513]
                                               RoomOperationHVAC=[0,1],... %[output:08081513]
                                               CoolingTowerTemperatureRange_K=7,... %[output:08081513]
@@ -30,7 +30,7 @@ listOfDesignOpt = setDesignParameterVariation(RoomSetPointTemperature_K=[288 292
                                               PumpEfficiencyPercentCoolTwr=85,... %[output:08081513]
                                               CoolingTowerFanPowerRatio=0.02); %[output:group:6a2d7b4a] %[output:08081513]
 %[text] ## Run Simulation
-%[text] Run all cases as specified in the table `listOfDesignOpt`.
+%[text] Run all cases as specified in the `listOfDesignOpt` table.
 nCase = size(listOfDesignOpt,1); simResData = cell(1,nCase);
 for i = 1:nCase %[output:group:402e1610]
     modelData = setModelParameters(modelData,dailyTprofile,listOfDesignOpt(i,:));
@@ -42,7 +42,7 @@ close_system(modelData.SLXModelName,0);
 clear i nCase modelData logsout_SizeDataCenterCoolingSystem
 %%
 %[text] ## Analyze Results
-%[text] Find the design option that yields the lowest PUE for the system while maintaining the room temperature within the prescribed limit.
+%[text] Find the design option that yields the lowest PUE for the system while maintaining the room temperature in the specified comfort limit.
 [designChoice,designPUE] = findBestSolution(... %[output:group:38429c46] %[output:26649e05]
                                  ListOfDesignOptions=listOfDesignOpt,... %[output:26649e05]
                                  SimulationResults=simResData,... %[output:26649e05]

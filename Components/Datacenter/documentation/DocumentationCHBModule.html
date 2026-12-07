@@ -9,7 +9,7 @@ To make changes, update the MATLAB code and republish this document.
 <title>CHB Module (Average Model)</title>
 <meta name="generator" content="MATLAB 25.2">
 <link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
-<meta name="DC.date" content="2026-09-17">
+<meta name="DC.date" content="2026-12-07">
 <meta name="DC.source" content="DocumentationCHBModule.m">
 <style type="text/css">
 html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
@@ -133,7 +133,7 @@ i_dc == -ref * i_ac</pre>
 <h2 id="5">Variables</h2>
 <p>The following variables are exposed for logging and for setting initial targets: <tt>iAC</tt>, <tt>vAC</tt>, <tt>iDC</tt>, <tt>vDC</tt>, and <tt>vOn</tt>. The variable <tt>vDC</tt> is declared with priority <b>None</b>, so it does not act as an initial-condition target by default. Set the DC bus initial voltage on the capacitor or source connected to the DC ports instead.</p>
 <h2 id="6">References</h2>
-<p>Modulation and average-value modelling of cascaded H-bridge converters is covered in standard multilevel-converter references. The component implements the classical fundamental-frequency average model, in which the switching function is replaced by its local average value <i>m</i>.</p>
+<p>Modulation and average-value modeling of cascaded H-bridge converters is covered in standard multilevel-converter references. The component implements the classical fundamental-frequency average model, in which the switching function is replaced by its local average value <i>m</i>.</p>
 <p class="footer">Copyright 2026 The MathWorks, Inc.<br>
 <a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2025b</a>
 <br>
@@ -204,7 +204,7 @@ i_dc == -ref * i_ac</pre>
 % source connected to the DC ports instead.
 
 %% References
-% Modulation and average-value modelling of cascaded H-bridge converters is
+% Modulation and average-value modeling of cascaded H-bridge converters is
 % covered in standard multilevel-converter references. The component
 % implements the classical fundamental-frequency average model, in which the
 % switching function is replaced by its local average value _m_.

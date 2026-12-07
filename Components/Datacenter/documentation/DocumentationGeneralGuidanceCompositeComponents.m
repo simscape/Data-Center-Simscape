@@ -1,5 +1,5 @@
 %[text] # General Guidance on Composite Component Usage
-%[text:tableOfContents]{"heading":"**Table of Contents**"}
+%[text:tableOfContents]{"heading":"Table of Contents"}
 %[text] %[text:anchor:TMP_88bc] **Acronyms**
 %[text] - PDU - Power Distribution Unit
 %[text] - CDU - Coolant Distribution Unit in a liquid cooled data center \
@@ -18,7 +18,7 @@
 %[text] | --- | --- |
 %[text] | [Cold Plate](file:./DocumentationColdPlate.html) | Use this block to model IT tray liquid cooling using cold plate. You will need this block if you model liquid cooled data centers with each IT tray modelled with separate set of parameters, either for the **IT Tray** or the **Cold Plate** composite component. |
 %[text] | [Server Tray](file:./DocumentationServerTray.html) | Use this block to model an IT server tray. Use this component when your IT tray gpu/cpu utilization changes between different trays for the same set of racks of a PDU. |
-%[text] | [Server Tray (TL)](file:./DocumentationServerTrayTL.html) | Similar as **Server Tray**; helps you customize **Cold Plate** per server tray, based on modelling needs. |
+%[text] | [Server Tray (TL)](file:./DocumentationServerTrayTL.html) | Similar as **Server Tray**; helps you customize **Cold Plate** per server tray, based on modeling needs. |
 %[text] | [PDU Racks](file:./DocumentationPDURacks.html) | Use this component when all IT server trays in a PDU have the same gpu/cpu utilization. |
 %[text] | [PDU Racks (TL)](file:./DocumentationPDURacksTL.html) | Same as **PDU Racks**, but with a TL node. |
 %[text:table]

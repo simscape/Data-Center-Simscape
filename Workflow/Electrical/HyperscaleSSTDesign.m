@@ -1,7 +1,7 @@
 %[text] # Design Solid State Transformer Power Delivery for Hyperscale Data Center
-%[text:tableOfContents]{"heading":"**Table of Contents**"}
-%[text]
-%[text] This example shows how to model and validate a Solid State Transformer (SST) power delivery system for a hyperscale data center rack. The SST uses a Cascaded H-Bridge (CHB) to Dual Active Bridge (DAB) topology to step down 13.8 kV medium-voltage AC directly to 800 V DC. This approach eliminates bulky low-frequency transformers.
+%[text:tableOfContents]{"heading":"Table of Contents"}
+%[text] 
+%[text] This example shows how to model and validate a solid-state transformer (SST) power delivery system for a hyperscale data center rack. The SST uses a cascaded H-bridge (CHB) to dual active bridge (DAB) topology to step down 13.8 kV medium-voltage AC directly to 800 V DC. This approach eliminates bulky low-frequency transformers.
 %[text] Key features of this architecture:
 %[text] - Direct MV-to-LV conversion through power electronics (no 60 Hz transformer)
 %[text] - Modular SST design: 3 phases x 3 H-bridge modules per phase = 9 DAB converters
@@ -14,7 +14,7 @@
 %[text] - CHB Phase Legs (3 phases, 3 series H-bridge modules each) rectify to 4400 V DC
 %[text] - 9 DAB converters provide galvanic isolation and step down to 800 V DC
 %[text] - 800 V DC bus supplies two GPU racks (training + inference workloads)
-%[text] - Hybrid BBU (supercapacitor for ms-range, battery for sec-range) on each rack \
+%[text] - Each rack has a hybrid BBU (supercapacitor for millisecond-range events, battery for second-range events) \
 %[text] Each GPU rack contains 4 physical trays bundled as one logical unit:
 %[text] - 4 IT trays x 576 GPUs = 2304 GPUs per logical rack
 %[text] - GPU Thermal Design Power (TDP): 2500 W, idle: 375 W
@@ -25,11 +25,10 @@
 %%
 %[text] ## Solid State Transformer (SST) Detail
 %[text] The SST is the core power conversion stage. It replaces a conventional bulky 60 Hz transformer with a high-frequency power electronics-based approach. This achieves higher power density and controllability.
-%[text] For a full project overview, open the [project presentation](matlab:web('presentation.html','-browser')).
 %[text] **SST Subsystem:**
 %[text] The SST subsystem contains:
 %[text] - **RL Input Filter** - 10 mH / 0.1 Ohm per phase for harmonic attenuation
-%[text] - **PFC Rectifier Controller** - dq-frame current control with DC voltage regulation
+%[text] - **Power Factor Correction (PFC) Rectifier Controller** - dq-frame current control with DC voltage regulation
 %[text] - **DC Voltage Balancing** - ensures equal voltage sharing across CHB modules
 %[text] - **Converters** - 3 CHB phase legs, each containing 3 H-bridge + DAB modules \
 %[text] ![](text:image:2640)
@@ -43,7 +42,7 @@
 %[text] - Voltage sharing across lower-rated semiconductor devices
 %[text] - Redundancy (N+1 capability with bypass)
 %[text] - Independent voltage regulation per module via DAB Proportional-Integral (PI) control
-%[text] - **Converters Subsystem (3 Phase Legs)** \
+%[text] - **Converters Subsystem (3 phase leg)** \
 %[text]  ![](text:image:0121)
 %%
 %[text] ## DAB Converter Module
@@ -58,7 +57,7 @@
 %[text] - Unity power factor on the grid side (Id tracks power demand, Iq = 0)
 %[text] - DC bus voltage regulation at 4400 V per module
 %[text] - Decoupled d-axis and q-axis current control \
-%[text] The CHB phase legs use an internal modulation scaling factor (computed from grid voltage and total DC bus voltage). The external `Gain_mod_scale` block is set to 1 — all scaling is handled inside the custom Simscape component.
+%[text] The CHB phase legs use an internal modulation scaling factor (computed from grid voltage and total DC bus voltage). The external `Gain_mod_scale` block has a value of 1 because the custom Simscape component handles all scaling.
 %%
 %[text] ## Server Load and GPU Racks
 %[text] The 800 V DC bus feeds two logical racks representing distinct AI workloads:
@@ -71,22 +70,21 @@
 %[text] - **Supercapacitor** - fast response (microseconds), handles millisecond-range transients via proportional droop control.
 %[text] - **Battery** - slower response (milliseconds), handles second-range events via PI control. \
 %[text] The BBU uses a **complementary filter** design:
-%[text] - **Normal operation:** Dead zone keeps both BBU elements completely silent. The central DAB controller handles all load-driven voltage transients (max dip is well below the dead zone threshold).
-%[text] - **Fault/island:** When bus voltage deviates beyond the dead zone, the High-Pass Filter (HPF) path routes fast transients to the supercap (P-only, immediate burst). The Low-Pass Filter (LPF) path routes sustained errors to the battery PI controller. The complementary split (HPF = input - LPF) guarantees no controller fighting. Because the supercap has no integrator, only the battery owns steady-state authority. \
+%[text] - **Normal operation:** A dead zone keeps both BBU elements silent. The central DAB controller handles all load-driven voltage transients (maximum dip is well below the dead zone threshold).
+%[text] - **Fault/island:** If bus voltage deviates beyond the dead zone, the high-pass filter (HPF) path routes fast transients to the supercap (P-only, immediate burst). The low-pass filter (LPF) path routes sustained errors to the battery PI controller. The complementary split (HPF = input - LPF) prevents the two controllers from opposing each other.. Because the supercapacitor has no integrator, only the battery controls steady-state voltage. \
 %[text] **Role in this architecture:**
 %[text] - Cases 1-4 demonstrate SST sufficiency (BBU silent via dead zone).
 %[text] - Case 5 demonstrates localized BBU ride-through when a rack-level breaker opens (coordinated supercap + battery response).
-%[text] - Case 6 validates SST grid-level Low Voltage Ride-Through (LVRT) using a representative Electric Reliability Council of Texas (ERCOT) ascending voltage profile \[7\]. \
-%[text] **Battery Energy Storage Subsystem:**
+%[text] - Case 6 validates SST grid-level low-voltage ride-through (LVRT) using a representative Electric Reliability Council of Texas (ERCOT) ascending voltage profile \[7\]. \
 %%
 %[text] ## Model Parameters
-%[text] The model is parameterized through HyperscaleDataCenterParam`.m` which calls:
+%[text] The `HyperscaleDataCenterParam` M file parameterizes the model. This script calls:
 %[text] - `SSTParam.m` - SST topology, CHB/DAB/filter/PFC controller parameters
 %[text] - `BBUParam.m` - Hybrid BBU gains, time constants, and limits
 %[text] - `UPSBESSParam.m` - Additional energy storage parameters \
 %[text] ## Simulation Scenarios
 %[text] Initialize model and parameters. Cases 1-4 use a dead zone so the BBU remains silent during all normal load transients. Case 5 opens a rack-level breaker to demonstrate localized BBU ride-through with coordinated supercap (HPF) and battery (LPF+PI) response. Case 6 applies a representative ERCOT ascending LVRT staircase \[7\] to the grid source.
-%[text] Reload the model fresh to ensure signal logging is intact after browsing subsystems.
+%[text] To keep signal logging intact after you browse subsystems, reload the model.
 modelName = 'HyperscaleDataCenter';
 load_system(modelName);
 clear sst bbu;
@@ -94,10 +92,10 @@ HyperscaleDataCenterParam;
 stopTime = '10';
 %%
 %[text] ## Case 1: Mixed Workload — SST Dynamic Response
-%[text] **Scenario:** Training rack runs a periodic 4-stage profile (idle/forward/backward/comm) from the Normalized LLM Resource (NLR) paper \[2\]. Inference rack runs request-driven prefill/decode cycles from the roofline model.
-%[text] **Purpose:** Verify that the DAB PI controller maintains voltage quality under realistic, rapidly-varying GPU workloads without BBU assistance. Power-utilization correlation validates the Fan/Barroso model.
-%[text] **Grid stability concern:** This case also characterizes the grid-side power oscillations created by synchronized training phases — a critical power stabilization challenge identified by Choukse et al. \[5\]. During bulk-synchronous training, all GPUs alternate between compute (U=0.92, near TDP) and communication (U=0.15, near idle) every ~800 ms. This creates a periodic power swing at 1.25 Hz, directly in the 1-2.5 Hz critical band where inter-plant generator oscillations occur. At datacenter scale (100k+ GPUs), these swings reach hundreds of MW. This can excite Sub-Synchronous Resonance (SSR) in turbine shafts and transmission lines \[5\].
-%[text] **What to look for:** Power correctly tracks utilization (high correlation). DC bus voltage stays within +/-5% band despite rapid load transitions. Fast Fourier Transform (FFT) of grid power reveals training-step harmonics in critical frequency bands (\<1 Hz, 1-2.5 Hz, 7+ Hz).
+%[text] **Scenario:** Training rack runs a periodic 4-stage large language model (LLM) training profile (idle/forward/backward/comm) from the Normalized LLM Resource (NLR) paper \[2\]. The inference rack runs request-driven prefill/decode cycles from the roofline model \[3\].
+%[text] **Purpose:** Verify that the DAB PI controller maintains voltage quality under realistic, rapidly varying GPU workloads without BBU assistance. The correlation between power and utilization confirms that the load follows the Fan–Barroso model.
+%[text] **Grid stability concern:** This case also characterizes the grid-side power oscillations created by synchronized training phases — a critical power stabilization challenge identified by Choukse et al. \[5\]. During bulk-synchronous training, all GPUs alternate between compute (U=0.92, near TDP) and communication (U=0.15, near idle) every 800 ms. This creates a periodic power swing at 1.25 Hz, directly in the 1-2.5 Hz critical band where inter-plant generator oscillations occur. At data center scale (100,000 GPUs), these swings reach hundreds of MW. This might excite Sub-Synchronous Resonance (SSR) in turbine shafts and transmission lines \[5\].
+%[text] **What to look for:** Power correctly tracks utilization (high correlation). DC bus voltage stays in the +/-5% band despite rapid load transitions. Fast Fourier Transform (FFT) of grid power reveals training-step harmonics in critical frequency bands (\<1 Hz, 1-2.5 Hz, 7+ Hz).
 
 HyperscaleDataCenterParam;
 MixedWorkload;
@@ -126,11 +124,11 @@ hsplot.dcBusVoltage(simOutCase1, [2.5 4.0]); %[output:65593e02]
 %
 %[text] ### Grid Power Swing Analysis
 %[text] The grid power swing analysis below quantifies this stabilization challenge for the current model parameters. The synchronized training transitions create large power oscillations visible on the 13.8 kV AC grid side — the same phenomenon observed in production GPU training clusters \[5, Fig. 1\].
-%[text] The FFT reveals frequency content concentrated in critical bands that can excite grid infrastructure resonances \[5, Sec. III-B; 6\]:
-%[text] - **\<1 Hz**: Transmission line inter-area oscillations (North American Electric Reliability Corporation (NERC) documented modes with damping ratios near unity \[6\])
+%[text] The FFT reveals frequency content concentrated in critical bands that might excite grid infrastructure resonances \[5, Sec. III-B; 6\]:
+%[text] - **\<1 Hz**: Transmission line inter-area oscillations (modes documented by the North American Electric Reliability Corporation (NERC) \[6\] that are often poorly damped)
 %[text] - **1-2.5 Hz**: Inter-plant coupled generator oscillations (units in the same plant or nearby plants)
-%[text] - **7+ Hz**: Turbine-generator shaft torsional critical frequencies (HP/reheat/LP stage mechanical resonances \[5\]) \
-%[text] The dominant peak at ~1.25 Hz corresponds directly to the 800 ms training step period (1/0.8 s = 1.25 Hz), with harmonics at 2.5 Hz and 3.75 Hz spreading energy across multiple critical bands. The 1.25 Hz lines marked on the FFT plot are the training step fundamental and its harmonics.
+%[text] - **7+ Hz**: Turbine-generator shaft torsional critical frequencies (high-pressure/reheat/low-pressure stage mechanical resonances \[5\]) \
+%[text] The dominant peak at 1.25 Hz corresponds to the 800 ms training step period (1/0.8 s = 1.25 Hz), with harmonics at 2.5 Hz and 3.75 Hz that spread energy beyond the 1–2.5 Hz band. The lines at multiples of 1.25 Hz on the FFT plot mark the training step fundamental and its harmonics.
 swingMetrics = hsplot.gridPowerSwings(simOutCase1); %[output:0f1c3b5d]
 
 %
@@ -140,14 +138,14 @@ disp(buildSwingTable(swingMetrics)) %[output:96d07fad]
 
 %
 %[text] ### Ramp Rate Compliance
-%[text] Utility operators limit how fast load can ramp \[5, Sec. III-A\]. The actual ramp rate limit varies by utility and region. The plot below shows the measured ramp rate distribution against a user-specified limit. Exceedances beyond the spec require mitigation (GPU power smoothing, energy storage, or software load shaping).
+%[text] Utility operators limit how fast load can ramp \[5, Sec. III-A\]. The actual ramp rate limit varies by utility and region. The plot below shows the measured ramp rate distribution against a user-specified limit. Exceedances beyond the limit require mitigation (GPU power smoothing, energy storage, or software load shaping).
 rampRateLimit = 5;  % Utility-specific — adjust to actual spec
 hsplot.rampRateCompliance(simOutCase1, rampRateLimit); %[output:5583cab9]
 %%
 %[text] ## Case 2: Synchronized Load Step — SST Transient Response
-%[text] **Scenario:** Both racks step simultaneously from 10% idle at t=3.0 s. Training transitions into realistic cycling stages (fwd 85% / bwd 92% / comm 15%), while inference steps to a moderate steady 45%. This represents a coordinated burst with asymmetric demand — more realistic than uniform 100% across both racks.
-%[text] **Purpose:** Stress-test the DAB PI controller's transient response under a large coordinated step with different post-step profiles on each rack. The output capacitance and PI loop must absorb the transient without BBU assistance, then maintain regulation as training cycles through stages.
-%[text] **What to look for:** Voltage dip magnitude after the step, settling time back to 800 V, dip stays within +/-5% band (760-840 V), and continued regulation quality during post-step cycling.
+%[text] **Scenario:** Both racks step simultaneously from 10% utilization (idle) at t=3.0 s. Training transitions into realistic cycling stages (forward 85%, backward 92%, communication 15%), while inference steps to a moderate steady 45%. This represents a coordinated burst with asymmetric demand — more realistic than uniform 100% across both racks.
+%[text] **Purpose:** Stress-test the transient response of the DAB PI controller under a large coordinated step with different post-step profiles on each rack. The output capacitance and PI loop must absorb the transient without BBU assistance, then maintain regulation as training cycles through stages.
+%[text] **What to look for:** Voltage dip magnitude after the step, settling time back to 800 V, dip depth relative to the ±5% band (760–840 V), and continued regulation quality during post-step cycling.
 HyperscaleDataCenterParam;
 SynchronizedLoadStep;
 simOutCase2 = sim(modelName, 'StopTime', stopTime);
@@ -174,8 +172,8 @@ hsplot.powerFlow(simOutCase2, [2.9 3.2]); %[output:5484c48f]
 %%
 %[text] ## Case 3: Load Shedding — SST Overvoltage Handling
 %[text] **Scenario:** Both racks operating at 90% utilization suddenly drop to 5% at t=3.0 s. This represents an emergency power reduction (large negative step).
-%[text] **Purpose:** Verify that the DAB PI controller limits overvoltage on the 800V DC bus during a large negative load step without BBU assistance.
-%[text] **What to look for:** DC bus overshoot should remain within +/-5% band (\< 840 V) using only the DAB PI regulation.
+%[text] **Purpose:** Verify that the DAB PI controller limits overvoltage on the 800 V DC bus during a large negative load step without BBU assistance.
+%[text] **What to look for:** DC bus overshoot remains within the +/-5% band (\< 840 V) using only the DAB PI regulation.
 HyperscaleDataCenterParam;
 LoadShedding;
 simOutCase3 = sim(modelName, 'StopTime', stopTime);
@@ -198,12 +196,12 @@ hsplot.dcBusVoltage(simOutCase3, [2.9 3.2]); %[output:4ab08db8]
 %%
 %[text] ## Case 4: Unbalanced Load Ramp — SST Phase Balancing
 %[text] **Scenario:** Training rack ramps from 10% to 95% utilization over 1 second starting at t=3.0 s, while the inference rack stays at 10%. This creates a severe load imbalance between the two racks.
-%[text] **Purpose:** This scenario uniquely stresses two SST capabilities that a conventional transformer-rectifier system cannot provide:
+%[text] **Purpose:** This scenario stresses two SST capabilities that a conventional transformer-rectifier system cannot provide:
 %[text] - *Unity power factor across a wide operating range* — the PFC controller continuously adjusts the dq-frame current references as load varies. A passive diode rectifier would have poor power factor at light load with uncontrolled reactive power swings.
-%[text] - *Per-phase DC voltage balancing* — with unequal load on the 800 V bus, the three CHB phase legs see slightly different power demands due to the single-phase H-bridge ripple interaction. The DC Voltage Balancing subsystem applies per-phase modulation corrections to keep all three phase DC buses at 4400 V despite the imbalance. \
+%[text] - *Per-phase DC voltage balancing* — with unequal load on the 800 V bus, the three CHB phase legs see slightly different power demands because of the single-phase H-bridge ripple interaction. The DC Voltage Balancing subsystem applies per-phase modulation corrections to keep all three phase DC buses at 4400 V despite the imbalance. \
 %[text] **What to look for:**
 %[text] - Grid voltage stays at 1.0 pu throughout (no load-dependent droop)
-%[text] - DC bus voltage stays within +/-5% band during and after the ramp
+%[text] - DC bus voltage stays in the +/-5% band during and after the ramp
 %[text] - Power ramps smoothly on training rack while inference stays flat
 %[text] - No oscillation or instability from the asymmetric loading \
 HyperscaleDataCenterParam;
@@ -238,11 +236,10 @@ hsplot.gridPower(simOutCase4, [2.8 4.2]); %[output:17c04289]
 hsplot.dcBusVoltage(simOutCase4, [2.8 4.2]); %[output:06d48508]
 %%
 %[text] ## Case 5: Rack-Level Breaker Trip — Localized BBU Ride-Through
-%[text] **Scenario:** The DC distribution breaker, a Single Pole Single Throw (SPST) switch, on the Training Rack opens at t=4.0 s during realistic mixed-workload operation. The training rack cycles through idle/forward/backward/comm stages (5-92% utilization). The inference rack runs prefill/decode batches. The grid and SST remain healthy — this is a local distribution fault, not a grid event.
-%[text] **Purpose:** Demonstrate that the hybrid per-rack BBU (supercap + battery) can autonomously sustain the isolated DC bus at 800 V under time-varying load when it becomes the sole energy source. The supercap provides instant response, preventing Constant Power Load (CPL) instability. The battery then takes over for sustained ride-through, tracking the dynamic load without voltage collapse.
-%[text] **Design:** The complementary filter BBU architecture uses a dead zone to remain silent during normal DAB-regulated operation (Cases 1-4). When the breaker opens, a fault flag bypasses the dead zone so the full voltage error drives the BBU immediately. The HPF path routes fast transients to the supercap (P-only, burst response) while the LPF path routes sustained errors to the battery PI controller. The battery string provides sufficient voltage headroom to deliver peak power during load stages. Bus capacitance is provided by the IT tray PSU input filters. The fault flag activates at the same instant as the breaker opens.
-%[text] **What to look for:** Voltage stays within the +/-5% regulation band (760-840 V) throughout the island period. Supercap provides the initial transient burst (HPF), battery ramps to steady-state (LPF+PI). No controller fighting. The Inference Rack voltage is undisturbed.
-
+%[text] **Scenario:** The DC distribution breaker on the training rack, a single-pole single-throw (SPST) switch, opens at t=4.0 s during realistic mixed-workload operation. The training rack cycles through idle/forward/backward/comm stages (5-92% utilization). The inference rack runs prefill/decode batches. The grid and SST remain healthy — this is a local distribution fault, not a grid event.
+%[text] **Purpose:** Show that the hybrid per-rack BBU (supercap + battery) can autonomously sustain the isolated DC bus at 800 V under time-varying load when it becomes the sole energy source. The supercap provides instant response, preventing constant power load (CPL) instability. The battery then takes over for sustained ride-through, tracking the dynamic load without voltage collapse.
+%[text] **Design:** The complementary filter BBU architecture uses a dead zone to remain silent during normal DAB-regulated operation (Cases 1-4). When the breaker opens, a fault flag bypasses the dead zone so the full voltage error drives the BBU immediately. The HPF path routes fast transients to the supercap (P-only, burst response) while the LPF path routes sustained errors to the battery PI controller. The battery string provides sufficient voltage headroom to deliver peak power during load stages. The input filters of the IT tray power supply units (PSUs) provide the bus capacitance.
+%[text] **What to look for:** Voltage stays in the +/-5% regulation band (760-840 V) throughout the island period. The supercapacitor provides the initial transient burst (HPF), and the battery ramps to steady state (LPF+PI). The controllers do not oppose each other. The inference rack voltage is undisturbed.
 HyperscaleDataCenterParam;
 MixedWorkload;
 
@@ -295,9 +292,9 @@ hsplot.iticCompliance(simOutCase5, 4.0); %[output:5b6dd50c]
 %%
 %[text] ## Case 6: Grid LVRT — SST Ride-Through with Representative ERCOT Ascending Profile
 %[text] **Scenario:** The utility grid experiences a low-voltage event following a representative ERCOT ascending staircase profile \[7\] (near-zero to full recovery over ~3 s). The SST must maintain 800 V DC bus regulation at the load throughout the event, while racks operate with the same realistic mixed workload as Case 1 (NLR 4-stage training + roofline inference).
-%[text] **Purpose:** Validate SST ride-through capability across a representative ERCOT LVRT voltage range \[7\]. The ascending profile tests progressively easier operating points — from deep fault through partial recovery to full restoration. The Battery Energy Storage System (BESS) supplements when grid voltage is too low for the SST to deliver sufficient power, and the SST takes over as voltage recovers.
-%[text] **Design:** The CHB front-end can extract current from the grid at reduced voltage (limited by thermal rating). Below a threshold grid voltage the available grid power is insufficient and the BESS supplements. Above this threshold, the SST PFC controller adjusts Id current to maintain power balance. The DAB stage is decoupled and continues regulating 800 V regardless of upstream grid voltage.
-%[text] **What to look for:** 800 V bus stays within +/-5% (760-840 V) across all ERCOT voltage steps. CHB intermediate bus (4400 V) shows transients at each step but recovers. Information Technology Industry Council (ITIC) compliance confirms IT equipment tolerance is never exceeded. The ERCOT boundary plot shows which ranges the SST handles vs where datacenter equipment is required.
+%[text] **Purpose:** Validate SST ride-through capability across a representative ERCOT LVRT voltage range \[7\]. The ascending profile tests progressively easier operating points — from deep fault through partial recovery to full restoration. The battery energy storage system (BESS) supplies additional power when grid voltage is too low for the SST to deliver enough power, and the SST takes over as voltage recovers.
+%[text] **Design:** The CHB front-end can extract current from the grid at reduced voltage (limited by thermal rating). Below a threshold grid voltage, the available grid power is insufficient, and the BESS supplies the deficit. Above this threshold, the SST PFC controller adjusts the d-axis current *Id* to maintain power balance. The DAB stage is decoupled and continues regulating 800 V regardless of upstream grid voltage.
+%[text] **What to look for:** 800 V bus stays in the +/-5% (760-840 V) across all ERCOT voltage steps. CHB intermediate bus (4400 V) shows transients at each step but recovers. The Information Technology Industry Council (ITIC) compliance check confirms that the load voltage stays within the IT equipment tolerance. The ERCOT boundary plot shows the voltage ranges that the SST handles and the ranges that require data center energy storage.
 HyperscaleDataCenterParam;
 SSTRideThrough;
 
@@ -309,29 +306,20 @@ caseMetrics(6) = struct('name',"ERCOT LVRT Ride-Through", ...
     'Vdc_mean',m.Vdc_mean, 'Vdc_std',m.Vdc_std, 'Vdc_pp',m.Vdc_pp, ...
     'bbuVerdict',"SST+BESS");
 
-%
 % ERCOT voltage profile — shows staircase with SST vs datacenter equipment zones.
 hsplot.lvrtRangeDefinition(lvrtGridCode, lvrt.startTime); %[output:0936e6a5]
-
-%
 % OCP LVRT power balance — grid power (SST) and BESS power with Range 1/2 annotations.
 hsplot.lvrtPowerBalance(simOutCase6, lvrtGridCode, lvrt.startTime); %[output:50db2aba]
-
-%
 % LVRT performance — grid voltage, 800V bus, CHB intermediate bus during sag.
 sagRange = [lvrt.startTime, lvrt.startTime + 6.0];
 hsplot.lvrtPerformance(simOutCase6, sagRange); %[output:91cf7853]
-
-%
 % DC bus voltage — 800V regulation quality with OCP +/-3% spec limits.
 hsplot.dcBusVoltage(simOutCase6, [lvrt.startTime, lvrt.startTime + 2.0]); %[output:460a4f6c]
-
-%
 % ITIC/CBEMA compliance — load voltage vs IT equipment tolerance envelope.
 hsplot.iticCompliance(simOutCase6, lvrt.startTime); %[output:9fc0f0f3]
 %%
 %[text] ## Summary
-%[text] The table below summarizes the DC bus voltage regulation metrics and BBU status across all simulation cases. Cases 1-4 evaluate SST performance under various load transients. Case 5 tests localized BBU ride-through during a rack-level breaker trip. Case 6 validates SST grid-level LVRT capability using a representative ERCOT ascending voltage profile \[7\].
+%[text] The table below summarizes the DC bus voltage regulation metrics and BBU status across all simulation cases. Cases 1-4 evaluate SST performance under different load transients. Case 5 tests localized BBU ride-through during a rack-level breaker trip. Case 6 validates SST grid-level LVRT capability using a representative ERCOT ascending voltage profile \[7\].
 summaryTable = buildSummaryTable(caseMetrics);
 disp(summaryTable) %[output:861a8a98]
 %%

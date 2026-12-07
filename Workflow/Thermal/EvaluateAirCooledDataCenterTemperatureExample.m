@@ -1,16 +1,16 @@
 %[text] # Evaluate Air Cooled Data Center Temperature Profile
 %[text:tableOfContents]{"heading":"Table of Contents"}
 %[text] ## Define Data Center
-%[text] This workflow shows how to evaluate an air-cooled data center. The example creates a 500 kW data center with vertical rack air cooling, where the rack assemblies operate under different server load utilizations. The composite library block **Air Cooled PDU Assembly**, from the Simscape custom library, is used for the analysis. Four **Air Cooled PDU Assembly** blocks are parameterized to represent an approximately 500 kW data center, each with four PDU racks and six server trays per PDU rack. The server utilization and fan speed are specified differently for each of the four library blocks. Each block represents one PDU+Fan Assembly unit. Each PDU+Fan Assembly unit contains 36 fans, with the performance curve for each fan provided on the Fans tab of the **Air Cooled PDU Assembly** block mask.
+%[text] This example shows how to evaluate an air-cooled data center. The example creates a 500 kW data center with vertical rack air cooling, where the rack assemblies operate under different server load utilizations. The analysis uses the **Air Cooled PDU Assembly** composite library block from the Simscape custom library. Four **Air Cooled PDU Assembly** blocks are parameterized to represent an approximately 500 kW data center, each with four power distribution unit (PDU) racks and six server trays per PDU rack. **Each of the four library blocks uses a different** server utilization and fan speed. Each block represents one PDU + fan assembly. Each assembly contains 36 fans. The Fans tab of the **Air Cooled PDU Assembly** block mask provides the performance curve for each fan.
 %[text] ![](text:image:9718)
-%[text] The data center assets are modeled inside a rectangular room, along with the internal air mass. The **LumpedRoom** subsystem in the **DataCenter** block represents the room. Thermal node *Ts* represents the desired room temperature, *C* represents the cold air entering the server racks, *H* represents the hot air exiting the server racks, and *Amb* represents the ambient heat transfer.
+%[text] The data center assets are modeled inside a rectangular room, along with the internal air mass. The **LumpedRoom** subsystem in the **DataCenter** block represents the room. Thermal node *Ts* represents the desired room temperature, *C* represents the cold air entering the server racks, *H* represents the hot air exiting the server racks, and *Amb* represents the ambient environment.
 %[text] Specify the room dimensions and the volume occupied by the data center as a percentage of the room volume.
 airCooledDataCenter.Room.Length = simscape.Value(40,"m");
 airCooledDataCenter.Room.Width  = simscape.Value(30,"m");
 airCooledDataCenter.Room.Height = simscape.Value(5,"m");
 airCooledDataCenter.Room.RoomAssetVolPercent = 80;
-%[text] The **Uvec** subsystem defines the time-varying server utilization for each data center assembly. The **Room HVAC Control** and **Fan Speed Control** subsystems specify the room HVAC and PDU rack fan control, respectively.
-%[text] Specify the desired room temperature for data center.
+%[text] The **Uvec** subsystem defines the time-varying server utilization for each data center assembly. The **Room HVAC Control** and **Fan Speed Control** subsystems control the room HVAC and the PDU rack fans, respectively.
+%[text] Specify the desired room temperature for the data center.
 airCooledDataCenter.Room.Tset_K = simscape.Value(291,"K");
 %[text] Set the HVAC heat exchanger efficiency percentage.
 airCooledDataCenter.Room.HVAC.EffHeatExchanger = 80;
@@ -27,7 +27,7 @@ airCooledDataCenter.HeatTransfer.HTC = simscape.Value(50,"W/(K*m^2)");
 %[text] %[text:anchor:TMP_5ae1] Open the model for analysis.
 airCooledDataCenter.SLXModelName = "AirCooledDataCenterTemperatureProfile";
 open_system(airCooledDataCenter.SLXModelName);
-%[text] Run model and close.
+%[text] Run model and close it.
 sim(airCooledDataCenter.SLXModelName);
 close_system(airCooledDataCenter.SLXModelName,0);
 %%
