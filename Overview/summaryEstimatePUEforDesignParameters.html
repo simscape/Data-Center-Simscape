@@ -101,16 +101,19 @@
 <main class="content">
     <div class="intro-row">
         <p>
-           This example shows how to find design and control settings that 
-           give a low PUE for a liquid-cooled data center while keeping the 
-           room temperature within comfortable limits. The data center 
-           model from the Size Data Center Cooling System example is reused 
-           and simulated for a one-week period at a selected location using 
-           local weather data. You can specify room setpoint temperature, 
-           chiller COP, pump efficiency, cooling tower fan power ratio, 
-           and HVAC on/off, then run a full-factorial sweep of these 
-           parameters. Use Simscape to simulate each case, compute weekly 
-           averages, and pick the design option with the lowest PUE.
+            This example shows how to find design and control settings that 
+            achieve a low power usage effectiveness (PUE) for a liquid-cooled 
+            data center while keeping the room temperature in a comfortable 
+            range. This example reuses the data center model from the Size 
+            Data Center Cooling System example and simulates it for one 
+            week at a selected location by using local weather data. You can 
+            specify room setpoint temperature, chiller coefficient of 
+            performance (COP), pump efficiency, cooling tower fan power 
+            ratio, and datat center room heating, ventilation, and air 
+            conditioning (HVAC) state (on or off), then run a full-factorial 
+            sweep of these parameters. Use Simscape to simulate each case, 
+            compute weekly averages, and pick the design option with the 
+            lowest PUE.
         </p>
         <div class="btn-stack">
             <a class="btn-open-example" href="matlab:edit('EstimatePUEforDesignParametersExample.m')">Open Live Script</a>

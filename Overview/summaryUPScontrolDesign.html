@@ -101,17 +101,19 @@
 <main class="content">
     <div class="intro-row">
         <p>
-           This example shows how to model and validate a double-conversion 
-           UPS control system for a data center. The model represents three 
-           MW-scale UPS modules with an 800 V DC internal bus and 480 V AC 
-           external interface, supplying the IT load through an active 
-           front-end rectifier, DC link, inverter, battery, and backup 
-           generator. You can run five cases: normal operation, low-voltage 
-           ride-through for different grid codes, battery ride-through, 
-           loss of mains, and parallel operation with N+1 redundancy. 
-           Use Simscape to parameterize the UPS, simulate each scenario, 
-           log grid, UPS and load power, and check compliance against 
-           IEC 62040-3 VFI-SS-111 and ITIC curves.
+            This example shows how to model and validate a double-conversion 
+            uninterruptible power supply (UPS) control system for a data 
+            center. The model represents three megawatt-scale UPS modules 
+            with an 800 V DC internal bus and a 480 V AC external interface. 
+            The modules supply the IT load through an active front-end 
+            rectifier, DC link, inverter, battery, and backup generator. 
+            You can run five cases: normal operation, low-voltage ride-through 
+            for different grid codes, battery ride-through, loss of mains, 
+            and parallel operation with N+1 redundancy. Use Simscape to 
+            parameterize the UPS, simulate each scenario, log the grid, 
+            UPS, and load power, and check compliance against IEC 62040-3 
+            VFI-SS-111 and Information Technology Industry Council (ITIC) 
+            curves.
         </p>
         <div class="btn-stack">
             <a class="btn-open-example" href="matlab:edit('UPSControlDesign.m')">Open Live Script</a>
