@@ -74,7 +74,7 @@ that suits each analysis.
 <details>
 <summary><h2>Expand to Learn More</h2></summary>
 
-### [Create a Liquid-Cooled Data Center Design Model](https://viewer.mathworks.com/addons/184137/25.2.6/files/Workflow/CreatePlantModels/CreateLiquidCooledDataCenterExample.m)
+### [Create a Liquid-Cooled Data Center Design Model](https://viewer.mathworks.com/addons/184137/25.2.7/files/Workflow/CreatePlantModels/CreateLiquidCooledDataCenterExample.m)
 
 A large data center is a collection of PDU+CDU assembly units, in which several PDU
 racks share one CDU. Choose the PDU + CDU Assembly (LUT) block for long-duration
@@ -84,7 +84,7 @@ the CDU flow rate, heat exchange capacity, pump efficiency, and pressure drop fr
 supplier data. Then, to estimate how many assemblies the data center rating requires, 
 use `getPDUCountForRating`.
 
-### [Size a Data Center Cooling System for a Full Year](https://viewer.mathworks.com/addons/184137/25.2.6/files/Workflow/Thermal/SizeDataCenterCoolingSystemExample.m)
+### [Size a Data Center Cooling System for a Full Year](https://viewer.mathworks.com/addons/184137/25.2.7/files/Workflow/Thermal/SizeDataCenterCoolingSystemExample.m)
 
 This workflow places a 1 MW liquid-cooled data center in a modeled room with walls,
 windows, a floor, and a roof. A chiller, a cooling tower, and room HVAC remove the
@@ -94,7 +94,7 @@ location. The location sets the yearly ambient temperature and solar load. The s
 logs the power of each subsystem over the year, computes the PUE, and estimates the
 cooling system size.
 
-### [Estimate the PUE for Different Design Parameters](https://viewer.mathworks.com/addons/184137/25.2.6/files/Workflow/Thermal/EstimatePUEforDesignParametersExample.m)
+### [Estimate the PUE for Different Design Parameters](https://viewer.mathworks.com/addons/184137/25.2.7/files/Workflow/Thermal/EstimatePUEforDesignParametersExample.m)
 
 This workflow reuses the model from the cooling system sizing workflow and simulates
 one or more weeks at a selected location. You specify the room set-point temperature,
@@ -103,7 +103,7 @@ The workflow runs a full-factorial sweep of these parameters, computes weekly
 averages, and selects the design option with the lowest PUE that keeps the room
 temperature below the limit.
 
-### [Design a Temperature Controller for a Liquid-Cooled Data Center](https://viewer.mathworks.com/addons/184137/25.2.6/files/Workflow/Thermal/DesignTemperatureControllerExample.m)
+### [Design a Temperature Controller for a Liquid-Cooled Data Center](https://viewer.mathworks.com/addons/184137/25.2.7/files/Workflow/Thermal/DesignTemperatureControllerExample.m)
 
 This workflow models a 6 MW liquid-cooled data center with the PDU + CDU Assembly (TL)
 block, a chiller, a cooling tower, and pumps. The CDU control sets the pump speed from
@@ -112,7 +112,7 @@ controller regulates the chiller outlet temperature, and a step controller drive
 condenser-side pump. A full-factorial sweep of the control parameters finds the
 settings that keep the server temperature below its limit with a low PUE.
 
-### [Evaluate the Temperature Profile of an Air-Cooled Data Center](https://viewer.mathworks.com/addons/184137/25.2.6/files/Workflow/Thermal/EvaluateAirCooledDataCenterTemperatureExample.m)
+### [Evaluate the Temperature Profile of an Air-Cooled Data Center](https://viewer.mathworks.com/addons/184137/25.2.7/files/Workflow/Thermal/EvaluateAirCooledDataCenterTemperatureExample.m)
 
 This workflow builds a 500 kW air-cooled data center from four Air Cooled PDU Assembly
 blocks, each with its own server utilization and fan speed. The racks sit in a room
@@ -121,7 +121,7 @@ temperature, HVAC efficiency, fan control temperature range, and ambient conditi
 The simulation shows how the server and aisle temperatures change over time and
 estimates the total electrical power consumption.
 
-### [Design UPS Control for a Data Center](https://viewer.mathworks.com/addons/184137/25.2.6/files/Workflow/Electrical/UPSControlDesign.m)
+### [Design UPS Control for a Data Center](https://viewer.mathworks.com/addons/184137/25.2.7/files/Workflow/Electrical/UPSControlDesign.m)
 
 A double-conversion UPS converts grid AC to an 800 V DC bus and then back to 480 V AC,
 so the IT load stays powered without transfer time. The model has three 5 MW UPS
@@ -131,7 +131,7 @@ grid codes, battery ride-through, loss of mains, and parallel operation with N+1
 redundancy. The workflow checks the results against IEC 62040-3 classification
 VFI-SS-111 and the ITIC curve.
 
-### [Design Solid State Transformer Power Delivery for a Hyperscale Data Center](https://viewer.mathworks.com/addons/184137/25.2.6/files/Workflow/Electrical/HyperscaleSSTDesign.m)
+### [Design Solid State Transformer Power Delivery for a Hyperscale Data Center](https://viewer.mathworks.com/addons/184137/25.2.7/files/Workflow/Electrical/HyperscaleSSTDesign.m)
 
 An SST with a cascaded H-bridge (CHB) to dual active bridge (DAB) topology steps
 13.8 kV medium-voltage AC down to 800 V DC without a 60 Hz transformer. The 800 V DC
@@ -140,7 +140,7 @@ supercapacitor and battery backup unit (BBU). Six cases simulate mixed workloads
 synchronized load steps, load shedding, an unbalanced ramp, a rack breaker trip, and
 grid LVRT.
 
-### [Assess the Power Delivery Stability of a Data Center](https://viewer.mathworks.com/addons/184137/25.2.6/files/Workflow/Electrical/StabilityAssessment.m)
+### [Assess the Power Delivery Stability of a Data Center](https://viewer.mathworks.com/addons/184137/25.2.7/files/Workflow/Electrical/StabilityAssessment.m)
 
 The model represents an 8 MW data center with 400 power factor correction (PFC) units 
 of 20 kW each. The utility grid feeds the data center through a double-conversion UPS, 
