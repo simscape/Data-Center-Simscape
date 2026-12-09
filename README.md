@@ -4,21 +4,21 @@
 
 [![Open in MATLAB Online](https://www.mathworks.com/images/responsive/global/open-in-matlab-online.svg)](https://matlab.mathworks.com/open/github/v1?repo=simscape/Data-Center-Simscape)
 
-Simulate data center design with Simscape™, from server chips and GPU racks to data
+Simulate data center design with Simscape, from server chips and GPU racks to data
 center cooling and power delivery, for liquid-cooled and air-cooled facilities. This
-project provides MATLAB® live scripts and Simulink® composite library blocks for power
+project provides MATLAB live scripts and Simulink composite library blocks for power
 distribution units (PDUs), cooling distribution units (CDUs), chillers, and power
-electronics that use Simscape Fluids™ and Simscape Electrical™. On the thermal side, 
+electronics that use Simscape Fluids and Simscape Electrical. On the thermal side, 
 you size the cooling system over a full year of local weather, find control settings 
 that achieve a low power usage effectiveness (PUE), and evaluate server and aisle 
 temperatures. On the electrical side, you design the control of a double-conversion
 uninterruptible power supply (UPS), evaluate a solid-state transformer (SST) for GPU
 racks, and assess power delivery stability under weak grid conditions.
 
-**Contents:** [What You Can Do](#what-you-can-do-with-this-project) · [Workflows](#workflows) ·
-[Component Library](#data-center-component-library) · [Who It Is For](#who-this-project-is-for) ·
-[Requirements](#requirements) · [Get Started](#get-started) ·
-[FAQ](#frequently-asked-questions) · [Related Projects](#related-projects)
+**Contents:** [What You Can Do](#what-you-can-do-with-this-project) | [Workflows](#workflows) |
+[Component Library](#data-center-component-library) | [Who It Is For](#who-this-project-is-for) |
+[Requirements](#requirements) | [Get Started](#get-started) |
+[FAQ](#frequently-asked-questions) | [Related Projects](#related-projects)
 
 <table>
   <tr>
