@@ -280,6 +280,7 @@ the stability limits.
 
 ## Related Projects
 
+- [Video: Data Center Simulation and Analysis with Simulink and Simscape Electrical](https://mathworks.com/videos/data-center-simulation-and-analysis-with-simulink-and-simscape-electrical-1797518671692.html)
 - [Power Converter Circuit and Control Design with Simscape](https://mathworks.com/matlabcentral/fileexchange/131783-power-converter-circuit-and-control-design-with-simscape?s_tid=prof_contriblnk)
 - [Microgrid Design with Simscape](https://mathworks.com/matlabcentral/fileexchange/123865-microgrid-design-with-simscape?s_tid=prof_contriblnk)
 - [Building Energy Management with Simscape](https://mathworks.com/matlabcentral/fileexchange/175604-building-energy-management-system-with-simscape?s_tid=prof_contriblnk)
